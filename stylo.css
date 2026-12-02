@@ -1,0 +1,858 @@
+/* ==========================================================================
+   ESTILOS BASE Y MAQUETACIÓN GENERAL (Basado en Ejemplos 3 y 4)
+   ========================================================================== */
+
+/* 1. RESET GLOBAL DE MARGENES Y BOX-SIZING (Basado en Ejemplos 3 y 4)
+   Asegura que los paddings y bordes no alteren el tamaño global del elemento */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  background-color: #f2f2f2;
+}
+
+/* 2. CONTENEDOR GRID PRINCIPAL (Basado en Ejemplo 3)
+   Se define el grid global que contendrá las áreas de la página */
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'nav'
+    'main';
+  background-color: #ffffff;
+}
+
+/* Asignación del área del header */
+.site-header {
+  grid-area: header;
+  width: 100%;
+}
+
+.site-nav {
+  grid-area: nav;
+  width: 100%;
+}
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS DE LA SECCIÓN SUPERIOR (HEADER Y NAVBAR)
+   ========================================================================== */
+
+/* BARRA 1: Franja Guinda (Comportamiento Base y Fluido) */
+.bar-gob {
+  background-color: #611232;
+  color: #ffffff;
+  min-height: 80px;
+  padding: 5px 15.8%;
+  /* Usamos % en lugar de px. Así el margen lateral crece o se encoge con la pantalla */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Si la pantalla es diminuta, los links bajan sin desaparecer */
+}
+
+.bar-gob .gob-logo {
+  float: left;
+  line-height: 25px;
+  height: auto;
+  /* Permite que la altura se adapte */
+  width: 145px;
+  margin-bottom: 0;
+  padding: 10px 5px 10px 10px;
+  object-fit: contain;
+  transform: scale(1.2);
+  /* Mantenemos tu escala */
+  transform-origin: left center;
+}
+
+.bar-gob .gob-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Evita que los links se corten entre sí */
+}
+
+.bar-gob .gob-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Roboto, "Open Sans", sans-serif;
+  font-size: 16px;
+  padding: 5px 10px;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Responsividad para Móviles/Tablets)
+   Esto reduce tamaños automáticamente cuando la pantalla es menor a 768px
+   ========================================================================== */
+@media (max-width: 768px) {
+  .bar-gob {
+    padding: 10px 10%;
+    /* Menos margen lateral en móviles */
+    justify-content: center;
+    /* Centramos todo en móviles */
+    gap: 10px;
+    /* Espacio entre logo y links cuando colapsan */
+  }
+
+  .bar-gob .gob-logo {
+    transform: scale(1);
+    /* Quitamos el zoom extra en móviles para que quepa bien */
+    width: 120px;
+    padding: 0;
+  }
+
+  .bar-gob .gob-links a {
+    font-size: 13px;
+
+  }
+
+  /* Efecto de "sombreado" (fondo claro) al pasar el cursor o presionar el botón */
+  .bar-gob .gob-links a:hover,
+  .bar-gob .gob-links a:active {
+    background-color: rgba(255, 255, 255, 0.15);
+    /* Fondo blanco con 15% de opacidad */
+    text-decoration: none;
+    /* Asegura que no aparezca el subrayado */
+  }
+
+  /* Efecto del recuadro punteado al dar clic o enfocar con el teclado */
+  .bar-gob .gob-links a:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    /* Mantiene el fondo claro al estar seleccionado */
+    outline: 1px dotted #ffffff;
+    /* Crea la línea punteada blanca */
+    outline-offset: -2px;
+    /* Ajusta la línea hacia adentro para que no altere el tamaño */
+  }
+}
+
+/* BARRA 2: Franja Blanca de Logotipos (Educación + TecNM + Búsqueda) */
+.bar-logos {
+  background-color: #1d8de3;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.bar-logos .logos-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bar-logos .logo-educacion {
+  height: 60px;
+}
+
+.bar-logos .logo-tecnm {
+  height: 45px;
+}
+
+.bar-logos .search-accessibility {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-logos .search-input {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 13px;
+  outline: none;
+}
+
+.bar-logos .btn-acc {
+  background-color: #e6e6e6;
+  border: 1px solid #ccc;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* =========================================
+   SEGUNDA BARRA (Logos, Buscador y Menú)
+   ========================================= */
+
+.header-tecnm {
+  background-color: #ffffff;
+  padding: 5px 1%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Espacio entre la fila de arriba y la de abajo */
+  font-family: Roboto, "Open Sans", sans-serif;
+}
+
+/* FILA SUPERIOR (Top) */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logos-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  /* Espacio entre los logos y la línea */
+}
+
+.logo-edu {
+  height: 50px;
+  /* Ajusta la altura según tu imagen original */
+  object-fit: contain;
+}
+
+.logo-tecnm {
+  height: 90px;
+  /* Ajusta la altura según tu imagen original */
+  object-fit: contain;
+}
+
+/* Contenedor temporal para los íconos */
+.iconos-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icono-circulo,
+.icono-bandera {
+  width: 24px;
+  height: 24px;
+  background-color: #1c325c;
+  /* Color azul institucional de muestra */
+  border-radius: 50%;
+}
+
+.texto-icono {
+  color: #1c325c;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* FILA INFERIOR (Bottom) */
+.header-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  border-bottom: 2px solid transparent;
+  /* Espacio reservado si lleva borde */
+}
+
+.buscador-container input {
+  padding: 5px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  width: 250px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* =========================================
+   ESTILOS DEL MENÚ DESPLEGABLE
+   ========================================= */
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+/* Botones principales del menú */
+.dropdown-btn,
+.nav-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: Roboto, "Open Sans", sans-serif;
+  /* Misma fuente */
+  font-size: 16px;
+  /* Tamaño de 16px solicitado */
+  color: #333333;
+  padding: 8px 0 px;
+  transition: color 0.3s;
+}
+
+.dropdown-btn:hover,
+.nav-link:hover {
+  color: #1c325c;
+}
+
+/* Contenedor del submenú desplegable */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  min-width: 220px;
+  /* Ancho ajustado para que quepan los textos nuevos */
+
+  /* Efecto de sombreado y borde sutil */
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+
+  z-index: 1000;
+  /* Asegura que el menú flote por encima de los elementos de abajo */
+  list-style: none;
+  padding: 8px 0;
+  /* Espacio interno arriba y abajo de la lista */
+  margin: 0;
+}
+
+/* Opciones individuales dentro del submenú */
+.dropdown-content li a {
+  color: #333333;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: block;
+  font-family: Roboto, "Open Sans", sans-serif;
+  /* Misma fuente */
+  font-size: 14px;
+}
+
+/* Sombreado gris muy claro al pasar el mouse sobre una opción del submenú */
+.dropdown-content li a:hover {
+  background-color: #f5f5f5;
+}
+
+/* Clase para mostrar el menú cuando tiene la clase 'active' mediante JS */
+.dropdown-content.active {
+  display: block;
+}
+
+.dropdown-content li a {
+  color: #333333;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+}
+
+.dropdown-content li a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Botón Hamburguesa */
+.menu-toggle {
+  display: none;
+  /* Oculto en escritorio */
+  background-color: #ffffff;
+  border: 1px solid #333333;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: #333333;
+}
+
+/* Opciones individuales dentro de los submenús */
+.dropdown-content li a,
+.nested-content li a {
+  font-family: Roboto, "Open Sans", sans-serif;
+  font-size: 14px;
+  color: #333333;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: block;
+
+  /* Esta es la propiedad clave para que el texto no se divida en dos líneas */
+  white-space: nowrap;
+}
+
+/* Nuevo color de fondo azul y texto blanco al pasar el cursor (Sombreado activo) */
+.dropdown-content li a:hover {
+  background-color: #4fa3ff;
+  /* Azul brillante que coincide con la imagen */
+  color: #ffffff;
+}
+
+/* =========================================
+   SUBMENÚ ANIDADO (Aviso de Privacidad)
+   ========================================= */
+.nested-dropdown {
+  position: relative;
+}
+
+.nested-content {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 100%;
+  /* Despliega hacia la izquierda */
+  background-color: #ffffff;
+  min-width: 180px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  z-index: 1001;
+}
+
+/* Muestra el submenú anidado al pasar el cursor por "Aviso de Privacidad" */
+.nested-dropdown:hover .nested-content {
+  display: block;
+}
+
+.nested-content li a {
+  font-family: Roboto, "Open Sans", sans-serif;
+  font-size: 16px;
+  color: #333333;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: block;
+}
+
+/* =========================================
+   MARGEN PARA TRANSPARENCIA
+   ========================================= */
+.item-transparencia {
+  margin-right: 15px;
+  /* Pequeñísimo margen en la parte derecha de la pestaña */
+}
+
+/* =========================================
+   MEDIA QUERIES (Modo Móvil)
+   ========================================= */
+@media (max-width: 900px) {
+  .header-bottom {
+    flex-direction: column;
+    align-items: flex-end;
+    /* Alinea el botón a la derecha */
+    width: 100%;
+  }
+
+  .buscador-container {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .buscador-container input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .menu-toggle {
+    display: flex;
+    /* Muestra el botón hamburguesa */
+  }
+
+  .menu-principal {
+    display: none;
+    /* Oculta el menú principal inicialmente */
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .menu-principal.active {
+    display: block;
+    /* Lo muestra cuando se presiona el botón */
+  }
+
+  .nav-list {
+    flex-direction: column;
+    /* Apila los items verticalmente */
+    gap: 0;
+  }
+
+  .nav-item {
+    border-bottom: 1px solid #eee;
+  }
+
+  .dropdown-btn,
+  .nav-link {
+    width: 100%;
+    text-align: left;
+    padding: 15px 10px;
+  }
+
+  .dropdown-content {
+    position: static;
+    /* Cambia a estático para que empuje el contenido hacia abajo */
+    box-shadow: none;
+    background-color: #f9f9f9;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Responsividad para Móviles/Tablets)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .header-tecnm {
+    padding: 15px 5%;
+  }
+
+  .header-top,
+  .header-bottom {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .menu-principal {
+    justify-content: center;
+  }
+}
+
+
+/* BARRA 3: Navegación Azul Principal */
+.bar-nav-blue {
+  background-color: #1b396a;
+  /* Azul institucional TecNM */
+}
+
+.bar-nav-blue ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.bar-nav-blue li a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.bar-nav-blue li a:hover {
+  background-color: #002b49;
+}
+
+.bar-nav-blue li a.highlight {
+  color: #ffcc00;
+  /* Color especial para "Pago En Linea" */
+}
+
+/* MEDIA QUERIES PARA RESPONSIVIDAD (Basado en Ejemplos 3 y 4) */
+@media (max-width: 768px) {
+  .bar-logos {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .bar-nav-blue ul {
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   MENÚ SECUNDARIO (Barra Azul)
+   ========================================= */
+
+.nav-secundaria {
+  background-color: #1B396A;
+  /* Color exacto solicitado */
+  width: 100%;
+  font-family: Roboto, "Open Sans", sans-serif;
+  z-index: 99;
+  /* Un poco menor que el menú principal para evitar solapamientos */
+  position: relative;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+.nav-sec-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Centra los elementos como en la original */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-sec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Texto principal con sombreado negro */
+.nav-sec-list>li>a,
+.drop-sec-btn {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 16px;
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+
+  /* Sombreado oscuro detrás del texto */
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* El texto se vuelve gris y pierde la sombra al pasar el cursor o abrir el menú (Estilo "SGC") */
+.nav-sec-list>li>a:hover,
+.nav-sec-item:hover .drop-sec-btn {
+  color: #9ba9c0;
+  /* Tono grisáceo azulado */
+  text-shadow: none;
+  /* Desaparece el sombreado */
+}
+.nav-sec-item {
+  position: relative;
+}
+
+/* Sombra más marcada para la ventanita desplegable */
+.drop-sec-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #1B396A;
+  min-width: 250px;
+
+  /* Sombreado de caja (profundidad) mucho más notorio */
+  box-shadow: 2px 6px 15px rgba(0, 0, 0, 0.5);
+
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  z-index: 1000;
+}
+
+/* =========================================
+   NUEVAS CLASES (Sub-menús como Quejas)
+   ========================================= */
+.drop-sec-content li a.bold-item {
+  font-weight: bold;
+}
+
+.drop-sec-content li a.sub-item {
+  padding-left: 35px;
+  /* Crea la sangría hacia la derecha */
+}
+
+.nav-sec-item:hover .drop-sec-content {
+  display: block;
+}
+
+.drop-sec-content li a {
+  color: #ffffff;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  /* Evita que el texto brinque de línea */
+}
+
+/* Efecto azul resaltado de la ventana flotante */
+.drop-sec-content li a:hover {
+  background-color: #007bff;
+  /* Azul brillante similar al de la imagen */
+  color: #ffffff;
+}
+
+/* =========================================
+   HAMBURGUESA MENÚ SECUNDARIO (MÓVIL)
+   ========================================= */
+.hamburger-sec {
+  display: none;
+  font-size: 18px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  width: 100%;
+  text-align: left;
+  font-weight: bold;
+}
+
+@media (max-width: 1024px) {
+  .hamburger-sec {
+    display: block;
+  }
+
+  .nav-sec-list {
+    display: none;
+    /* Oculto por defecto en móviles */
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-sec-list.activo {
+    display: flex;
+    /* Se muestra al darle clic a la hamburguesa */
+  }
+
+  .nav-sec-list>li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .drop-sec-btn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .drop-sec-content {
+    position: static;
+    /* Deja de flotar y empuja el contenido hacia abajo */
+    width: 100%;
+    box-shadow: none;
+    background-color: #12284c;
+    /* Azul ligeramente más oscuro para diferenciar niveles en móvil */
+  }
+}
+
+/* =========================================
+   CARRUSEL (Galería Responsiva)
+   ========================================= */
+.carrusel-general {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.carrusel-contenedor {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.carrusel-pista {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  cursor: pointer;
+  /* Muestra el puntero de enlaces normal */
+  width: 100%;
+}
+
+.carrusel-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.slide-link {
+  display: block;
+  width: 100%;
+}
+
+.carrusel-slide img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  /* Previene la descarga de la imagen al arrastrar */
+}
+
+/* Zonas laterales invisibles para las flechas */
+.zona-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  /* Invisibles por defecto */
+  transition: opacity 0.3s, background 0.3s;
+  z-index: 10;
+}
+
+.zona-nav.izquierda {
+  left: 0;
+}
+
+.zona-nav.derecha {
+  right: 0;
+}
+
+.zona-nav:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.flecha {
+  color: #ffffff;
+  font-size: 50px;
+  font-weight: bold;
+  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.6);
+  user-select: none;
+}
+
+/* Círculos de navegación reposicionados debajo de la imagen */
+.carrusel-indicadores {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* Permite que los círculos bajen de línea si la pantalla es muy pequeña */
+  gap: 12px;
+  padding: 15px 10px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.punto {
+  width: 12px;
+  height: 12px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.punto:hover {
+  background-color: #4fa3ff;
+}
+
+.punto.activo {
+  background-color: #1c325c;
+}

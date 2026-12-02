@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuxtepec TecNM | Sección Superior</title>
+
+  <!-- BOOTSTRAP 5: Estilos base via CDN para componentes y utilidades -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- CSS PROPIO: Basado en las reglas de Grid/Estilos de Ejemplo 3 y 4 -->
+  <link rel="stylesheet" href="stylo.css">
+</head>
+
+<body>
+
+  <!-- TECNOLOGÍA APLICADA: CSS Grid (Ejemplo 3) como contenedor maestro del portal -->
+  <div class="grid-container">
+
+    <!-- =========================================================================
+       SECCIÓN SUPERIOR: ENCABEZADO Y LOGOS
+       ========================================================================= -->
+    <header class="site-header">
+
+      <!-- 1. Franja Superior Guinda (Gobierno de México) -->
+      <!-- TECNOLOGÍA APLICADA: CSS Flexbox para alineación horizonal de menú superior -->
+      <div class="bar-gob">
+        <div>
+          <!-- Aquí envolvemos la imagen con la etiqueta <a> -->
+          <a href="https://www.gob.mx/">
+            <img src="imgs/logo_blanco.svg" alt="Gobierno de México" class="gob-logo">
+          </a>
+        </div>
+        <div class="gob-links">
+          <a href="https://www.gob.mx/tramites">Trámites</a>
+          <a href="https://www.gob.mx/gobierno">Gobierno</a>
+          <a href="#"><i class="bi bi-search"></i></a>
+        </div>
+      </div>
+      <div class="header-tecnm">
+
+        <!-- FILA SUPERIOR: Logos e Íconos -->
+        <div class="header-top">
+
+          <div class="logos-container">
+            <a href="https://www.gob.mx/sep" target="_blank">
+              <img src="imgs/educacion.png" alt="Secretaría de Educación Pública" class="logo-edu">
+              <img src="imgs/tecnm.png" alt="Tecnológico Nacional de México" class="logo-tecnm">
+            </a>
+          </div>
+
+          <!-- Espacio reservado para los botones de la esquina superior derecha -->
+          <div class="iconos-container">
+            <div class="icono-circulo"></div>
+            <div class="icono-circulo"></div>
+            <div class="icono-circulo"></div>
+            <div class="icono-bandera"></div>
+            <div class="icono-bandera"></div>
+            <div class="icono-bandera"></div>
+            <div class="icono-bandera"></div>
+            <div class="icono-circulo"></div>
+            <div class="icono-circulo"></div>
+            <span class="texto-icono">A+</span>
+            <span class="texto-icono">A-</span>
+            <span class="texto-icono">A</span>
+          </div>
+
+        </div>
+
+        <!-- FILA INFERIOR: Buscador y Menú -->
+        <div class="header-bottom">
+
+          <div class="buscador-container">
+            <input type="text" placeholder="Buscar">
+          </div>
+
+          <!-- Botón de Hamburguesa (Oculto por defecto en escritorio) -->
+          <button class="menu-toggle" id="menuToggleBtn">
+            <div class="hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            Menú
+          </button>
+
+
+          <!-- Menú Principal con Listas -->
+          <nav class="menu-principal" id="mainMenu">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <button class="dropdown-btn">Alumnos &#9662;</button>
+                <ul class="dropdown-content">
+                  <li><a href="https://www.tuxtepec.tecnm.mx/servicio-social.html">Servicio Social</a></li>
+                  <li><a href="https://www.tuxtepec.tecnm.mx/requisitos-titulacion.html">Titulación</a></li>
+                  <li><a href="https://www.tuxtepec.tecnm.mx/titulo-cedula.html">Titulo y Cédula</a></li>
+                  <li><a href="https://www.tuxtepec.tecnm.mx/seguro_ittux.html">Seguro a Estudiantes</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <button class="dropdown-btn">Académicos &#9662;</button>
+                <ul class="dropdown-content">
+                  <li><a href="https://drive.google.com/file/d/1zf8ur22S_-bqqvaimSB4SOF0VAnoEY7h/view">Calendario de
+                      Actividades Agos2026-Jul2027</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <button class="dropdown-btn">Egresados &#9662;</button>
+                <ul class="dropdown-content">
+                  <li><a href="https://www.tuxtepec.tecnm.mx/en_construccion/">Egresados y Empleadores MCA</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <button class="dropdown-btn">Protección de Datos Personales &#9662;</button>
+                <ul class="dropdown-content">
+                  <!-- Submenú anidado -->
+                  <li class="nested-dropdown">
+                    <a href="#">&#9664; Aviso de Privacidad</a>
+                    <ul class="nested-content">
+                      <li><a href="https://www.tuxtepec.tecnm.mx/pdf/privacidad/simplificado26.pdf">Simplificado</a>
+                      </li>
+                      <li><a href="https://www.tuxtepec.tecnm.mx/pdf/privacidad/privacidad26.pdf">Integral</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="https://www.tecnm.mx/?vista=Proteccion_Datos_Personales">Infografia</a></li>
+                </ul>
+              </li>
+              <li class="nav-item item-transparencia">
+                <a href="https://www.tuxtepec.tecnm.mx/transparencia.html" class="nav-link">Transparencia TecNM</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- =========================================
+            MENÚ SECUNDARIO (Barra Azul)
+     ========================================= -->
+    <nav class="nav-secundaria">
+      <div class="nav-sec-container">
+        <!-- Botón hamburguesa exclusivo para este menú en móviles -->
+        <button class="hamburger-sec" id="menuToggleSec">&#9776; Menú Secundario</button>
+
+        <ul class="nav-sec-list" id="menuListSec">
+          <!-- Icono de inicio (Casa) -->
+          <li><a href="https://www.tuxtepec.tecnm.mx/" class="icon-home">&#8962;</a></li>
+
+          <!-- Menú desplegable Conócenos -->
+          <li class="nav-sec-item">
+            <button class="drop-sec-btn">Conócenos &#9662;</button>
+            <ul class="drop-sec-content">
+              <li><a href="https://www.tuxtepec.tecnm.mx/mision-vision/">Misión y Visión</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/historia/">Nuestra Historia</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/media/documentos_institucionales/ORGANIGRAMA-ITTUX_Hc5lcyd.pdf" target="_blank">Organigrama</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/repositorios/">Repositorio</a></li>
+              <li><a href="https://sway.cloud.microsoft/WBIdjv5qL7RmPjZx?ref=Link">Bienestar Psicosocial</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/en_construccion/">Preguntas Frecuentes</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/noticia/historico_noticias">Historico de Noticias</a></li>
+            </ul>
+          </li>
+
+          <li><a href="https://www.tuxtepec.tecnm.mx/convocatorias/">Admision</a></li>
+
+          <li class="nav-sec-item">
+            <button class="drop-sec-btn">Carreras &#9662;</button>
+            <ul class="drop-sec-content">
+              <li><a href="https://www.tuxtepec.tecnm.mx/carreras/">Licenciaturas</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/especialidades/">Especialidades</a></li>
+              <li><a href="https://maestrias.tuxtepec.tecnm.mx/administracion/">Maestría en Administración</a></li>
+              <li><a href="https://maestrias.tuxtepec.tecnm.mx/alimentos/">Maestría en C. en Alimentos</a></li>
+              <li><a href="https://maestrias.tuxtepec.tecnm.mx/economia/">Maestría en Economía Social y Solidaria</a></li>
+            </ul>
+          </li>
+            
+          <li class="nav-sec-item">
+            <button class="drop-sec-btn">Investigación &#9662;</button>
+            <ul class="drop-sec-content">
+              <li><a href="https://www.tuxtepec.tecnm.mx/en_construccion/">Publicaciones</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-sec-item">
+            <button class="drop-sec-btn">Reglamentos &#9662;</button>
+            <ul class="drop-sec-content">
+              <li><a href="https://www.tuxtepec.tecnm.mx/documentos/reglamentos/">Reglamentos internos</a></li>
+              <li><a href="https://www.tuxtepec.tecnm.mx/documentos/administrativos/">Documentos Administrativos</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-sec-item">
+            <button class="drop-sec-btn">SGC &#9662;</button>
+            <ul class="drop-sec-content">
+              <li><a href="https://view.genially.com/69e7dad61a4dc08b5b7e3845">Presentacion SGC</a></li>
+              <li><a href="https://sgc.tuxtepec.tecnm.mx/">Buzon de Quejas</a></li>
+              <li><a href="https://www.youtube.com/watch?v=eDmV_ImEL8o" target="_blank">Tutorial Buzon de Quejas</a></li>
+            </ul>
+          </li>
+
+          
+          <!-- Enlaces directos finales -->
+          <li><a href="https://portal.office.com/">E-Mail</a></li>
+          <li><a href="https://www.tuxtepec.tecnm.mx/en_construccion/">Moodle</a></li>
+          <li><a href="https://elibro.net/es/lc/tuxtepec/login_usuario/">E-Libro</a></li>
+          <li><a href="https://www.tecnm.mx/?vista=Certificacion">Certificación</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!--=========================================CARRUSEL DE IMÁGENES
+    (Galería)=========================================-->
+    <div class="carrusel-general">
+      <div class="carrusel-contenedor" id="carruselPrincipal">
+        <div class="carrusel-pista" id="pistaCarrusel">
+
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/1.jpg" alt="Bienvenidos" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/2.jpg" alt="Imagen 2" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/3.jpg" alt="Imagen 3" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/4.jpg" alt="Imagen 4" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/5.jpg" alt="Imagen 5" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/6.jpg" alt="Imagen 6" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/7.jpg" alt="Imagen 7" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/8.jpg" alt="Imagen 8" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/9.jpg" alt="Imagen 9" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/10.png" alt="Imagen 10" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/11.png" alt="Imagen 11" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/12.png" alt="Imagen 12" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/13.jpg" alt="Imagen 13" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/14.jpg" alt="Imagen 14" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/15.jpg" alt="Imagen 15" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/16.jpg" alt="Imagen 16" draggable="false">
+            </a>
+          </div>
+          <div class="carrusel-slide">
+            <a href="#" class="slide-link">
+              <img src="imgs/carruseldeimgs/17.jpg" alt="Imagen 17" draggable="false">
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Zonas laterales para mostrar flechas solo al acercar el mouse -->
+        <div class="zona-nav izquierda" id="btnAnterior">
+          <span class="flecha">&#10094;</span>
+        </div>
+        <div class="zona-nav derecha" id="btnSiguiente">
+          <span class="flecha">&#10095;</span>
+        </div>
+      </div>
+
+      <!-- Círculos indicadores -->
+      <div class="carrusel-indicadores" id="indicadoresCarrusel">
+        <span class="punto activo" data-index="0"></span>
+        <span class="punto" data-index="1"></span>
+        <span class="punto" data-index="2"></span>
+        <span class="punto" data-index="3"></span>
+        <span class="punto" data-index="4"></span>
+        <span class="punto" data-index="5"></span>
+        <span class="punto" data-index="6"></span>
+        <span class="punto" data-index="7"></span>
+        <span class="punto" data-index="8"></span>
+        <span class="punto" data-index="9"></span>
+        <span class="punto" data-index="10"></span>
+        <span class="punto" data-index="11"></span>
+        <span class="punto" data-index="12"></span>
+        <span class="punto" data-index="13"></span>
+        <span class="punto" data-index="14"></span>
+        <span class="punto" data-index="15"></span>
+        <span class="punto" data-index="16"></span>
+      </div>
+    </div>
+
+    <!-- SCRIPTS DE BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+
+        // Lógica para el botón hamburguesa
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const mainMenu = document.getElementById('mainMenu');
+
+        menuToggleBtn.addEventListener('click', function () {
+          mainMenu.classList.toggle('active');
+        });
+
+        // Lógica para los menús desplegables
+        const dropdownBtns = document.querySelectorAll('.dropdown-btn');
+
+        dropdownBtns.forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault(); // Evita comportamiento por defecto
+
+            const currentDropdownContent = this.nextElementSibling;
+
+            // Cierra todos los otros submenús abiertos
+            document.querySelectorAll('.dropdown-content').forEach(content => {
+              if (content !== currentDropdownContent) {
+                content.classList.remove('active');
+              }
+            });
+
+            // Alterna el estado del submenú clickeado
+            currentDropdownContent.classList.toggle('active');
+          });
+        });
+
+        // Cierra los submenús si se hace clic fuera de ellos
+        window.addEventListener('click', function (e) {
+          if (!e.target.matches('.dropdown-btn')) {
+            document.querySelectorAll('.dropdown-content').forEach(content => {
+              content.classList.remove('active');
+            });
+          }
+        });
+      });
+    </script>
+
+    <!-- Menu azul -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Lógica para el menú secundario azul en móviles
+        const menuToggleSec = document.getElementById('menuToggleSec');
+        const menuListSec = document.getElementById('menuListSec');
+
+        if (menuToggleSec && menuListSec) {
+          menuToggleSec.addEventListener('click', function () {
+            menuListSec.classList.toggle('activo');
+          });
+        }
+      });
+    </script>
+
+    <!-- Galeria: -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+
+        const pista = document.getElementById('pistaCarrusel');
+        const slides = document.querySelectorAll('.carrusel-slide');
+        const btnAnterior = document.getElementById('btnAnterior');
+        const btnSiguiente = document.getElementById('btnSiguiente');
+        const puntos = document.querySelectorAll('.punto');
+        const enlaces = document.querySelectorAll('.slide-link');
+
+        let indiceActual = 0;
+        const totalSlides = slides.length;
+        let intervaloAuto;
+        let fueArrastre = false;
+
+        function actualizarCarrusel() {
+          pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+          puntos.forEach(punto => punto.classList.remove('activo'));
+          if (puntos[indiceActual]) puntos[indiceActual].classList.add('activo');
+        }
+
+        function moverSiguiente() {
+          indiceActual = (indiceActual === totalSlides - 1) ? 0 : indiceActual + 1;
+          actualizarCarrusel();
+          reiniciarAutoPlay();
+        }
+
+        function moverAnterior() {
+          indiceActual = (indiceActual === 0) ? totalSlides - 1 : indiceActual - 1;
+          actualizarCarrusel();
+          reiniciarAutoPlay();
+        }
+
+        btnSiguiente.addEventListener('click', moverSiguiente);
+        btnAnterior.addEventListener('click', moverAnterior);
+
+        puntos.forEach((punto, index) => {
+          punto.addEventListener('click', () => {
+            indiceActual = index;
+            actualizarCarrusel();
+            reiniciarAutoPlay();
+          });
+        });
+
+        // --- LÓGICA DE ARRASTRE ---
+        let isDragging = false;
+        let startPos = 0;
+
+        pista.addEventListener('mousedown', dragStart);
+        window.addEventListener('mouseup', dragEnd);
+        pista.addEventListener('mousemove', dragAction);
+
+        pista.addEventListener('touchstart', (e) => dragStart(e.touches[0]));
+        window.addEventListener('touchend', dragEnd);
+        pista.addEventListener('touchmove', (e) => dragAction(e.touches[0]));
+
+        function dragStart(e) {
+          isDragging = true;
+          fueArrastre = false;
+          startPos = e.clientX;
+          pista.style.transition = 'none';
+        }
+
+        function dragAction(e) {
+          if (!isDragging) return;
+          const currentPosition = e.clientX;
+          const diff = currentPosition - startPos;
+
+          if (Math.abs(diff) > 5) {
+            fueArrastre = true;
+          }
+
+          pista.style.transform = `translateX(calc(-${indiceActual * 100}% + ${diff}px))`;
+        }
+
+        function dragEnd(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          const clientX = e.clientX || (e.changedTouches ? e.changedTouches[0].clientX : startPos);
+          const movedBy = clientX - startPos;
+
+          pista.style.transition = 'transform 0.5s ease-in-out';
+
+          if (movedBy < -50) moverSiguiente();
+          else if (movedBy > 50) moverAnterior();
+          else actualizarCarrusel();
+        }
+
+        enlaces.forEach(enlace => {
+          enlace.addEventListener('click', function (e) {
+            if (fueArrastre) {
+              e.preventDefault();
+            }
+          });
+        });
+
+        // --- AUTOPLAY (20 Segundos) ---
+        function iniciarAutoPlay() {
+          intervaloAuto = setInterval(moverSiguiente, 20000);
+        }
+
+        function reiniciarAutoPlay() {
+          clearInterval(intervaloAuto);
+          iniciarAutoPlay();
+        }
+
+        iniciarAutoPlay();
+      });
+    </script>
+
+</body>
+
+</html>
+</body>
+
+</html>
